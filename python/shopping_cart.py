@@ -1,6 +1,7 @@
 import math
 
 from model_objects import ProductQuantity, SpecialOfferType, Discount
+from offer_rules import rule_for
 
 THREE_FOR_TWO_GROUP_SIZE = 3
 THREE_FOR_TWO_PAID_ITEMS = 2
@@ -39,7 +40,7 @@ class ShoppingCart:
             if product in offers.keys():
                 offer = offers[product]
                 unit_price = catalog.unit_price(product)
-                discount = self._discount_for_offer(offer, product, quantity, unit_price)
+                discount = rule_for(offer.offer_type).discount(product, quantity, unit_price, offer.argument)
                 if discount:
                     receipt.add_discount(discount)
 
