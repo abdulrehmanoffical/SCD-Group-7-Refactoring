@@ -37,9 +37,34 @@ class TenPercentRule(OfferRule):
                         -quantity * unit_price * argument / PERCENT)
 
 
+class TwoForAmountRule(OfferRule):
+
+    def discount(self, product, quantity, unit_price, argument):
+        quantity_as_int = int(quantity)
+        if quantity_as_int < TWO_FOR_AMOUNT_GROUP_SIZE:
+            return None
+        total = argument * (quantity_as_int / TWO_FOR_AMOUNT_GROUP_SIZE) + quantity_as_int % TWO_FOR_AMOUNT_GROUP_SIZE * unit_price
+        discount_amount = unit_price * quantity - total
+        return Discount(product, "2 for " + str(argument), -discount_amount)
+
+
+class FiveForAmountRule(OfferRule):
+
+    def discount(self, product, quantity, unit_price, argument):
+        quantity_as_int = int(quantity)
+        if quantity_as_int < FIVE_FOR_AMOUNT_GROUP_SIZE:
+            return None
+        number_of_bundles = math.floor(quantity_as_int / FIVE_FOR_AMOUNT_GROUP_SIZE)
+        discount_amount = unit_price * quantity - (
+                    argument * number_of_bundles + quantity_as_int % FIVE_FOR_AMOUNT_GROUP_SIZE * unit_price)
+        return Discount(product, "5 for " + str(argument), -discount_amount)
+
+
 _RULES = {
     SpecialOfferType.THREE_FOR_TWO: ThreeForTwoRule(),
     SpecialOfferType.TEN_PERCENT_DISCOUNT: TenPercentRule(),
+    SpecialOfferType.TWO_FOR_AMOUNT: TwoForAmountRule(),
+    SpecialOfferType.FIVE_FOR_AMOUNT: FiveForAmountRule(),
 }
 
 
