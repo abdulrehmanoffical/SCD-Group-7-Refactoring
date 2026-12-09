@@ -51,9 +51,9 @@ class ShoppingCart:
 
     def _three_for_two_discount(self, product, quantity, unit_price):
         quantity_as_int = int(quantity)
-        number_of_x = math.floor(quantity_as_int / 3)
+        number_of_bundles = math.floor(quantity_as_int / 3)
         discount_amount = quantity * unit_price - (
-                    (number_of_x * 2 * unit_price) + quantity_as_int % 3 * unit_price)
+                    (number_of_bundles * 2 * unit_price) + quantity_as_int % 3 * unit_price)
         return Discount(product, "3 for 2", -discount_amount)
 
     def _ten_percent_discount(self, product, quantity, unit_price, percentage):
@@ -63,12 +63,12 @@ class ShoppingCart:
     def _two_for_amount_discount(self, product, quantity, unit_price, amount):
         quantity_as_int = int(quantity)
         total = amount * (quantity_as_int / 2) + quantity_as_int % 2 * unit_price
-        discount_n = unit_price * quantity - total
-        return Discount(product, "2 for " + str(amount), -discount_n)
+        discount_amount = unit_price * quantity - total
+        return Discount(product, "2 for " + str(amount), -discount_amount)
 
     def _five_for_amount_discount(self, product, quantity, unit_price, amount):
         quantity_as_int = int(quantity)
-        number_of_x = math.floor(quantity_as_int / 5)
-        discount_total = unit_price * quantity - (
-                    amount * number_of_x + quantity_as_int % 5 * unit_price)
-        return Discount(product, "5 for " + str(amount), -discount_total)
+        number_of_bundles = math.floor(quantity_as_int / 5)
+        discount_amount = unit_price * quantity - (
+                    amount * number_of_bundles + quantity_as_int % 5 * unit_price)
+        return Discount(product, "5 for " + str(amount), -discount_amount)
