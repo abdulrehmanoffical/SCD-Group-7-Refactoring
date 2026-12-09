@@ -28,12 +28,12 @@ class ShoppingCart:
             self._product_quantities[product] = quantity
 
     def handle_offers(self, receipt, offers, catalog):
-        for p in self._product_quantities.keys():
-            quantity = self._product_quantities[p]
-            if p in offers.keys():
-                offer = offers[p]
-                unit_price = catalog.unit_price(p)
-                discount = self._discount_for_offer(offer, p, quantity, unit_price)
+        for product in self._product_quantities.keys():
+            quantity = self._product_quantities[product]
+            if product in offers.keys():
+                offer = offers[product]
+                unit_price = catalog.unit_price(product)
+                discount = self._discount_for_offer(offer, product, quantity, unit_price)
                 if discount:
                     receipt.add_discount(discount)
 
