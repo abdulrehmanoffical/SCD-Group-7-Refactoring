@@ -6,6 +6,7 @@ THREE_FOR_TWO_GROUP_SIZE = 3
 THREE_FOR_TWO_PAID_ITEMS = 2
 TWO_FOR_AMOUNT_GROUP_SIZE = 2
 FIVE_FOR_AMOUNT_GROUP_SIZE = 5
+PERCENT = 100.0
 
 
 class ShoppingCart:
@@ -63,7 +64,7 @@ class ShoppingCart:
 
     def _ten_percent_discount(self, product, quantity, unit_price, percentage):
         return Discount(product, str(percentage) + "% off",
-                        -quantity * unit_price * percentage / 100.0)
+                        -quantity * unit_price * percentage / PERCENT)
 
     def _two_for_amount_discount(self, product, quantity, unit_price, amount):
         quantity_as_int = int(quantity)
