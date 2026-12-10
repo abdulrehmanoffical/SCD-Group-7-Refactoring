@@ -1,4 +1,5 @@
 from model_objects import Offer
+from offer_rules import rule_for
 from receipt import Receipt
 
 
@@ -21,9 +22,19 @@ class Teller:
             price = quantity * unit_price
             receipt.add_product(product, quantity, unit_price, price)
 
-        the_cart.handle_offers(receipt, self.offers, self.catalog)
+        self._apply_offers(the_cart, receipt)
 
         return receipt
 
     def product_with_name(self, name):
         return self.catalog.products.get(name, None)
+
+    def _apply_offers(self, the_cart, receipt):
+        for product, quantity in the_cart.product_quantities.items():
+            offer = self.offers.get(product)
+            if offer is None:
+                continue
+            unit_price = self.catalog.unit_price(product)
+            discount = rule_for(offer.offer_type).discount(product, quantity, unit_price, offer.argument)
+            if discount:
+                receipt.add_discount(discount)
