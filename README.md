@@ -35,4 +35,19 @@ Original kata: https://github.com/swkWien/SupermarketReceipt-Refactoring-Kata
 - `docs/*`, `refactor/*`: one branch per task
 
 ## Changelog
-To be completed at release.
+### v1.0.0 (2026-12-10)
+
+**Refactorings (behaviour unchanged)**
+- Extract Method: split the long `ShoppingCart.handle_offers()` into one method per offer type.
+- Rename Variable and Replace Magic Number with Symbolic Constant: clearer names and named constants.
+- Replace Conditional with Polymorphism: new `OfferRule` classes in `offer_rules.py`, one per offer type.
+- Move Method: offer calculation moved from `ShoppingCart` to `Teller`.
+
+**Tests**
+- Added 28 characterization tests and 11 unit tests for the offer rules (57 tests in total pass).
+
+**Documentation**
+- Added baseline analysis with 8 code smells, and before and after UML class diagrams in `docs/`.
+
+**Known behaviour preserved**
+- `TWO_FOR_AMOUNT` with an odd quantity of 3 or more gives a positive "discount". This is recorded in a test and deliberately not changed.
